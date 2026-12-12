@@ -362,18 +362,6 @@
       box-shadow: 0 0 12px var(--red-glow);
     }
 
-    .btn-approve {
-      background: rgba(93, 255, 176, 0.18);
-      color: var(--ok);
-      border: 1px solid rgba(93, 255, 176, 0.5);
-    }
-
-    .btn-reject {
-      background: rgba(255, 71, 102, 0.18);
-      color: var(--danger);
-      border: 1px solid rgba(255, 71, 102, 0.5);
-    }
-
     .social-links {
       display: flex;
       gap: 10px;
@@ -673,7 +661,7 @@
       <header>
         <div class="title-wrap">
           <h1>CraftRise Kordi Botu</h1>
-          <p id="activeUserSubtitle">Nivora Dünyası En Yakın Claim Bulucu</p>
+          <p id="activeUserSubtitle">Nivora Dünyası En Yakın Claim Bulucu (90 Claim)</p>
         </div>
         <div class="header-right">
           <div class="badge" id="modeBadge">● Mor Neon HUD • Nivora</div>
@@ -693,7 +681,7 @@
         <div class="card redirect-card">
           <div class="spinner"></div>
           <div class="redirect-title">Aratılıyor...</div>
-          <p class="redirect-sub" id="searchingSubText">Nivora claim kordinatları taranıyor ve en yakın claim bulunuyor...</p>
+          <p class="redirect-sub" id="searchingSubText">Nivora Claim 1 - Claim 90 kordinatları taranıyor ve en yakın claim bulunuyor...</p>
           <div class="progress-track">
             <div class="search-progress-fill" id="searchProgress"></div>
           </div>
@@ -708,7 +696,7 @@
           <div class="result-distance-text" id="resultDistanceText">-</div>
           <div class="detail-box">
             <div class="detail-row">
-              <span class="detail-label">Claim Numarası</span>
+              <span class="detail-label">Claim Adı</span>
               <span class="detail-value" id="resultClaimNumber">-</span>
             </div>
             <div class="detail-row">
@@ -816,7 +804,7 @@
 
           <form id="coordSearchForm">
             <div class="form-group">
-              <label>Hedef Kordinatlar (X / Y / Z — Dünya: Nivora)</label>
+              <label>Hedef Kordinatlar (X / Y / Z — Dünya: Nivora • Claim 1 - Claim 90)</label>
               <div class="coords-row">
                 <input type="number" id="targetX" placeholder="X" required />
                 <input type="number" id="targetY" placeholder="Y" required />
@@ -901,149 +889,119 @@
     const CLAIM_IMAGE_FILENAME = "nivora-claim.png";
 
     const CLAIM_RECORDS = [
-      { num: 1, x: -9664, z: -15984 },
-      { num: 2, x: 27648, z: 5648 },
-      { num: 3, x: -12880, z: 15328 },
-      { num: 4, x: 22416, z: -12096 },
-      { num: 5, x: 17728, z: 5744 },
-      { num: 6, x: -14464, z: 16416 },
-      { num: 7, x: 17776, z: 10032 },
-      { num: 8, x: -12688, z: -21392 },
-      { num: 9, x: 28576, z: 1312 },
-      { num: 10, x: -22592, z: -28752 },
-      { num: 11, x: -20608, z: -28320 },
-      { num: 12, x: -28608, z: 15664 },
-      { num: 13, x: 28832, z: 2576 },
-      { num: 14, x: -22944, z: 10224 },
-      { num: 15, x: 25152, z: 12688 },
-      { num: 16, x: -24128, z: 9600 },
-      { num: 17, x: -15264, z: -27008 },
-      { num: 18, x: 21856, z: -3296 },
-      { num: 19, x: 12176, z: 17120 },
-      { num: 20, x: -9008, z: 7600 },
-      { num: 21, x: 10864, z: 3200 },
-      { num: 22, x: 12080, z: -19712 },
-      { num: 23, x: -13872, z: 27328 },
-      { num: 24, x: 1440, z: -3344 },
-      { num: 25, x: 23552, z: -17168 },
-      { num: 26, x: -20144, z: 20224 },
-      { num: 27, x: -23872, z: 4480 },
-      { num: 28, x: 17248, z: -4592 },
-      { num: 29, x: 112, z: -24560 },
-      { num: 30, x: -10768, z: 28000 },
-      { num: 31, x: -11984, z: 8816 },
-      { num: 32, x: 25504, z: 5344 },
-      { num: 33, x: 22720, z: 9376 },
-      { num: 34, x: -14896, z: -16464 },
-      { num: 35, x: 8960, z: 26928 },
-      { num: 36, x: 22192, z: -2832 },
-      { num: 37, x: -7776, z: -27536 },
-      { num: 38, x: -8384, z: -19968 },
-      { num: 39, x: 11712, z: 6864 },
-      { num: 40, x: -11456, z: 25280 },
-      { num: 41, x: -28544, z: 20768 },
-      { num: 42, x: -17440, z: -7104 },
-      { num: 43, x: -11392, z: 18928 },
-      { num: 44, x: 9376, z: -6464 },
-      { num: 45, x: 576, z: -15104 },
-      { num: 46, x: 17056, z: -11088 },
-      { num: 47, x: 10176, z: 480 },
-      { num: 48, x: -10976, z: 6160 },
-      { num: 49, x: 27008, z: 19648 },
-      { num: 50, x: 20720, z: -24208 },
-      { num: 51, x: 11712, z: 26704 },
-      { num: 52, x: -2336, z: 12080 },
-      { num: 53, x: -20464, z: 14480 },
-      { num: 54, x: -5168, z: 11120 },
-      { num: 55, x: -320, z: -21904 },
-      { num: 56, x: -416, z: -20416 },
-      { num: 57, x: -9440, z: -560 },
-      { num: 58, x: -28240, z: 4432 },
-      { num: 59, x: -27776, z: 23328 },
-      { num: 60, x: -6784, z: 12064 },
-      { num: 61, x: -6368, z: 9664 },
-      { num: 62, x: -27792, z: 11808 },
-      { num: 63, x: -24496, z: -12192 },
-      { num: 64, x: -10400, z: -23968 },
-      { num: 65, x: 26992, z: -8240 },
-      { num: 66, x: 6736, z: 20192 },
-      { num: 67, x: 14240, z: -3104 },
-      { num: 68, x: 8128, z: 11808 },
-      { num: 69, x: 18048, z: 9680 },
-      { num: 70, x: -3344, z: -12400 },
-      { num: 71, x: 21792, z: -8704 }
+    { num: 1, label: "Claim 1", x: -9664, z: -15984 },
+    { num: 2, label: "Claim 2", x: 27648, z: 5648 },
+    { num: 3, label: "Claim 3", x: -12880, z: 15328 },
+    { num: 4, label: "Claim 4", x: 22416, z: -12096 },
+    { num: 5, label: "Claim 5", x: 17728, z: 5744 },
+    { num: 6, label: "Claim 6", x: -14464, z: 16416 },
+    { num: 7, label: "Claim 7", x: 17776, z: 10032 },
+    { num: 8, label: "Claim 8", x: -12688, z: -21392 },
+    { num: 9, label: "Claim 9", x: 28576, z: 1312 },
+    { num: 10, label: "Claim 10", x: -22592, z: -28752 },
+    { num: 11, label: "Claim 11", x: -20608, z: -28320 },
+    { num: 12, label: "Claim 12", x: -28608, z: 15664 },
+    { num: 13, label: "Claim 13", x: 28832, z: 2576 },
+    { num: 14, label: "Claim 14", x: -22944, z: 10224 },
+    { num: 15, label: "Claim 15", x: 25152, z: 12688 },
+    { num: 16, label: "Claim 16", x: -24128, z: 9600 },
+    { num: 17, label: "Claim 17", x: -15264, z: -27008 },
+    { num: 18, label: "Claim 18", x: 21856, z: -3296 },
+    { num: 19, label: "Claim 19", x: -19360, z: -28160 },
+    { num: 20, label: "Claim 20", x: 12176, z: 17120 },
+    { num: 21, label: "Claim 21", x: -9008, z: 7600 },
+    { num: 22, label: "Claim 22", x: 10864, z: 3200 },
+    { num: 23, label: "Claim 23", x: 12080, z: -19712 },
+    { num: 24, label: "Claim 24", x: -13872, z: 27328 },
+    { num: 25, label: "Claim 25", x: 1440, z: -3344 },
+    { num: 26, label: "Claim 26", x: 23552, z: -17168 },
+    { num: 27, label: "Claim 27", x: 24128, z: 21200 },
+    { num: 28, label: "Claim 28", x: -20144, z: 20224 },
+    { num: 29, label: "Claim 29", x: -23872, z: 4480 },
+    { num: 30, label: "Claim 30", x: 17248, z: -4592 },
+    { num: 31, label: "Claim 31", x: 112, z: -24560 },
+    { num: 32, label: "Claim 32", x: -10768, z: 28000 },
+    { num: 33, label: "Claim 33", x: -11984, z: 8816 },
+    { num: 34, label: "Claim 34", x: -24176, z: 15104 },
+    { num: 35, label: "Claim 35", x: 4544, z: -4080 },
+    { num: 36, label: "Claim 36", x: 25504, z: 5344 },
+    { num: 37, label: "Claim 37", x: 22720, z: 9376 },
+    { num: 38, label: "Claim 38", x: -14896, z: -16464 },
+    { num: 39, label: "Claim 39", x: 8960, z: 26928 },
+    { num: 40, label: "Claim 40", x: 22192, z: -2832 },
+    { num: 41, label: "Claim 41", x: -7776, z: -27536 },
+    { num: 42, label: "Claim 42", x: 16, z: 6368 },
+    { num: 43, label: "Claim 43", x: -8384, z: -19968 },
+    { num: 44, label: "Claim 44", x: -5536, z: 20816 },
+    { num: 45, label: "Claim 45", x: 11712, z: 6864 },
+    { num: 46, label: "Claim 46", x: -11456, z: 25280 },
+    { num: 47, label: "Claim 47", x: -6560, z: 3120 },
+    { num: 48, label: "Claim 48", x: -28544, z: 20768 },
+    { num: 49, label: "Claim 49", x: -17440, z: -7104 },
+    { num: 50, label: "Claim 50", x: -11392, z: 18928 },
+    { num: 51, label: "Claim 51", x: 9376, z: -6464 },
+    { num: 52, label: "Claim 52", x: 576, z: -15104 },
+    { num: 53, label: "Claim 53", x: 17056, z: -11088 },
+    { num: 54, label: "Claim 54", x: 10176, z: 480 },
+    { num: 55, label: "Claim 55", x: -10976, z: 6160 },
+    { num: 56, label: "Claim 56", x: 27008, z: 19648 },
+    { num: 57, label: "Claim 57", x: 20720, z: -24208 },
+    { num: 58, label: "Claim 58", x: 14176, z: 26720 },
+    { num: 59, label: "Claim 59", x: 9824, z: 15936 },
+    { num: 60, label: "Claim 60", x: 13120, z: 6912 },
+    { num: 61, label: "Claim 61", x: 26064, z: 9120 },
+    { num: 62, label: "Claim 62", x: 11712, z: 26704 },
+    { num: 63, label: "Claim 63", x: -2336, z: 12080 },
+    { num: 64, label: "Claim 64", x: -20464, z: 14480 },
+    { num: 65, label: "Claim 65", x: -5168, z: 11120 },
+    { num: 66, label: "Claim 66", x: -320, z: -21904 },
+    { num: 67, label: "Claim 67", x: -2656, z: -5776 },
+    { num: 68, label: "Claim 68", x: -5776, z: -4432 },
+    { num: 69, label: "Claim 69", x: 4672, z: 2000 },
+    { num: 70, label: "Claim 70", x: -416, z: -20416 },
+    { num: 71, label: "Claim 71", x: -9440, z: -560 },
+    { num: 72, label: "Claim 72", x: -28240, z: 4432 },
+    { num: 73, label: "Claim 73", x: -27776, z: 23328 },
+    { num: 74, label: "Claim 74", x: -6784, z: 12064 },
+    { num: 75, label: "Claim 75", x: -6368, z: 9664 },
+    { num: 76, label: "Claim 76", x: -27792, z: 11808 },
+    { num: 77, label: "Claim 77", x: -24496, z: -12192 },
+    { num: 78, label: "Claim 78", x: 22624, z: 2208 },
+    { num: 79, label: "Claim 79", x: 2816, z: 23152 },
+    { num: 80, label: "Claim 80", x: -10400, z: -23968 },
+    { num: 81, label: "Claim 81", x: 22224, z: 20448 },
+    { num: 82, label: "Claim 82", x: 26992, z: -8240 },
+    { num: 83, label: "Claim 83", x: 6736, z: 20192 },
+    { num: 84, label: "Claim 84", x: 14240, z: -3104 },
+    { num: 85, label: "Claim 85", x: 8128, z: 11808 },
+    { num: 86, label: "Claim 86", x: 18048, z: 9680 },
+    { num: 87, label: "Claim 87", x: -3344, z: -12400 },
+    { num: 88, label: "Claim 88", x: 1952, z: -4720 },
+    { num: 89, label: "Claim 89", x: 21792, z: -8704 },
+    { num: 90, label: "Claim 90", x: -22576, z: 21504 },
+    { num: 91, label: "Claim 91", x: 15328, z: -1760 },
+    { num: 92, label: "Claim 92", x: 24080, z: 26304 },
     ];
 
-    const PRIVILEGED_USERS = [
-      { username: "BabalarFirar", password: "Babalar123" },
-      { username: "BabalarFirarEttiXD", password: "Babalar123" }
-    ];
+    const ADMIN_USERS = new Set(["babalarfirar", "admin", "yetkili"]);
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
-    const DEFAULT_USERS = [
-      ...PRIVILEGED_USERS,
-      { username: "ultramemotr", password: "123" }
-    ];
-
-    function isPrivilegedUser(username) {
-      if (!username) return false;
-      return PRIVILEGED_USERS.some((u) => u.username.toLowerCase() === username.toLowerCase());
-    }
-
-    function applyHudTheme() {
-      document.body.classList.remove("hud-pink-neon");
-    }
-
-    function getDefaultState() {
-      return {
-        users: DEFAULT_USERS.map((u) => ({ ...u })),
-        userKeys: {},
-        closedUsers: [],
-        searchLogs: []
-      };
-    }
+    let state = loadState();
+    let currentUser = sessionStorage.getItem(SESSION_KEY) || "";
+    let searchTimer = null;
+    let redirectTimer = null;
 
     function loadState() {
-      const fallback = getDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        const closedUsers = Array.isArray(parsed.closedUsers)
-          ? parsed.closedUsers.map((x) => String(x).trim()).filter(Boolean)
-          : [];
-        const mergedUsers = [...DEFAULT_USERS.map((u) => ({ ...u }))];
-        if (Array.isArray(parsed.users)) {
-          parsed.users.forEach((u) => {
-            if (u && typeof u.username === "string" && u.username.trim()) {
-              const cleanName = u.username.trim();
-              if (cleanName.toLowerCase() === "admin") return;
-              if (closedUsers.some((c) => c.toLowerCase() === cleanName.toLowerCase())) return;
-              const privMatch = PRIVILEGED_USERS.find(
-                (p) => p.username.toLowerCase() === cleanName.toLowerCase()
-              );
-              const idx = mergedUsers.findIndex(
-                (item) => item.username.toLowerCase() === cleanName.toLowerCase()
-              );
-              if (idx === -1) {
-                mergedUsers.push({
-                  username: cleanName,
-                  password: privMatch ? privMatch.password : String(u.password || ""),
-                  email: u.email || ""
-                });
-              } else if (privMatch) {
-                mergedUsers[idx].password = privMatch.password;
-              }
-            }
-          });
-        }
+        const parsed = raw ? JSON.parse(raw) : {};
         return {
-          users: mergedUsers,
-          userKeys: parsed.userKeys && typeof parsed.userKeys === "object" ? parsed.userKeys : {},
-          closedUsers,
-          searchLogs: Array.isArray(parsed.searchLogs) ? parsed.searchLogs : []
+          users: parsed.users && typeof parsed.users === "object" ? parsed.users : {},
+          keys: parsed.keys && typeof parsed.keys === "object" ? parsed.keys : {},
+          logs: Array.isArray(parsed.logs) ? parsed.logs : []
         };
-      } catch (_) {
-        return fallback;
+      } catch {
+        return { users: {}, keys: {}, logs: [] };
       }
     }
 
@@ -1051,405 +1009,119 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    let state = loadState();
-    let currentUser = null;
-    let redirectTimer = null;
-    let searchTimer = null;
-
-    const loginPage = document.getElementById("loginPage");
-    const registerPage = document.getElementById("registerPage");
-    const redirectPage = document.getElementById("redirectPage");
-    const appWrapper = document.getElementById("appWrapper");
-    const mainPage = document.getElementById("mainPage");
-    const searchingPage = document.getElementById("searchingPage");
-    const resultPage = document.getElementById("resultPage");
-    const keyTransferPage = document.getElementById("keyTransferPage");
-
-    const loginForm = document.getElementById("loginForm");
-    const loginUsernameInput = document.getElementById("loginUsername");
-    const loginPasswordInput = document.getElementById("loginPassword");
-    const loginStatusMsg = document.getElementById("loginStatusMsg");
-    const openRegisterBtn = document.getElementById("openRegisterBtn");
-
-    const registerForm = document.getElementById("registerForm");
-    const regNameInput = document.getElementById("regName");
-    const regEmailInput = document.getElementById("regEmail");
-    const regPasswordInput = document.getElementById("regPassword");
-    const regPasswordConfirmInput = document.getElementById("regPasswordConfirm");
-    const registerStatusMsg = document.getElementById("registerStatusMsg");
-    const backToLoginBtn = document.getElementById("backToLoginBtn");
-
-    const redirectProgress = document.getElementById("redirectProgress");
-    const searchProgress = document.getElementById("searchProgress");
-    const searchingSubText = document.getElementById("searchingSubText");
-    const backFromResultBtn = document.getElementById("backFromResultBtn");
-
-    const resultClaimTitle = document.getElementById("resultClaimTitle");
-    const resultDistanceText = document.getElementById("resultDistanceText");
-    const resultClaimNumber = document.getElementById("resultClaimNumber");
-    const resultClaimCoords = document.getElementById("resultClaimCoords");
-    const resultInputCoords = document.getElementById("resultInputCoords");
-    const resultDistXZ = document.getElementById("resultDistXZ");
-    const resultDist3D = document.getElementById("resultDist3D");
-
-    const activeUserSubtitle = document.getElementById("activeUserSubtitle");
-    const modeBadge = document.getElementById("modeBadge");
-    const openKeyTransferPageBtn = document.getElementById("openKeyTransferPageBtn");
-    const backFromKeyTransferBtn = document.getElementById("backFromKeyTransferBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-
-    const userKeyCodeValue = document.getElementById("userKeyCodeValue");
-    const userKeyRemainingValue = document.getElementById("userKeyRemainingValue");
-    const userKeyTotalDaysValue = document.getElementById("userKeyTotalDaysValue");
-
-    const transferSenderKeyCode = document.getElementById("transferSenderKeyCode");
-    const transferSenderRemaining = document.getElementById("transferSenderRemaining");
-    const transferEligibilityStatus = document.getElementById("transferEligibilityStatus");
-    const transferRequirementBox = document.getElementById("transferRequirementBox");
-    const transferRequirementText = document.getElementById("transferRequirementText");
-    const userTransferKeyForm = document.getElementById("userTransferKeyForm");
-    const transferRecipientInput = document.getElementById("transferRecipientInput");
-    const transferDaysInput = document.getElementById("transferDaysInput");
-    const transferDaysLabel = document.getElementById("transferDaysLabel");
-    const transferKeySubmitBtn = document.getElementById("transferKeySubmitBtn");
-    const transferStatusMsg = document.getElementById("transferStatusMsg");
-
-    const noKeyLockBox = document.getElementById("noKeyLockBox");
-    const noKeyLockMessage = document.getElementById("noKeyLockMessage");
-    const coordSearchForm = document.getElementById("coordSearchForm");
-    const targetXInput = document.getElementById("targetX");
-    const targetYInput = document.getElementById("targetY");
-    const targetZInput = document.getElementById("targetZ");
-    const resetBtn = document.getElementById("resetBtn");
-    const statusMsg = document.getElementById("statusMsg");
-
-    const adminKeyCard = document.getElementById("adminKeyCard");
-    const grantKeyForm = document.getElementById("grantKeyForm");
-    const keyTargetUserInput = document.getElementById("keyTargetUser");
-    const keyDurationDaysInput = document.getElementById("keyDurationDays");
-    const knownUsersList = document.getElementById("knownUsersList");
-    const keyStatusMsg = document.getElementById("keyStatusMsg");
-    const adminKeysContainer = document.getElementById("adminKeysContainer");
-
-    const adminAccountsCard = document.getElementById("adminAccountsCard");
-    const adminAccountsContainer = document.getElementById("adminAccountsContainer");
-
-    const adminLogsCard = document.getElementById("adminLogsCard");
-    const clearLogsBtn = document.getElementById("clearLogsBtn");
-    const searchLogsContainer = document.getElementById("searchLogsContainer");
-
-    function isClosedUser(username) {
-      if (!username || !Array.isArray(state.closedUsers)) return false;
-      return state.closedUsers.some((u) => u.toLowerCase() === username.toLowerCase());
-    }
-
-    function revokeUserKeyByName(username) {
-      const found = findKeyEntry(username);
-      if (found) {
-        delete state.userKeys[found.username];
-        return true;
-      }
-      return false;
-    }
-
-    function closeUserAccountByName(username) {
-      if (!username || isPrivilegedUser(username)) return false;
-      const cleanName = username.trim();
-      revokeUserKeyByName(cleanName);
-      if (!isClosedUser(cleanName)) {
-        state.closedUsers.push(cleanName);
-      }
-      state.users = state.users.filter(
-        (u) => u.username.toLowerCase() !== cleanName.toLowerCase()
-      );
-      if (currentUser && currentUser.toLowerCase() === cleanName.toLowerCase()) {
-        currentUser = null;
-        sessionStorage.removeItem(SESSION_KEY);
-      }
-      return true;
-    }
-
-    function findKeyEntry(username) {
-      if (!username || !state.userKeys) return null;
-      const key = Object.keys(state.userKeys).find(
-        (k) => k.toLowerCase() === username.toLowerCase()
-      );
-      return key ? { username: key, entry: state.userKeys[key] } : null;
-    }
-
-    function setUserKeyEntry(username, entry) {
-      if (!username) return;
-      const existing = findKeyEntry(username);
-      if (existing && existing.username !== username) {
-        delete state.userKeys[existing.username];
-      }
-      state.userKeys[username] = entry;
-    }
-
-    function formatRemainingTime(expiresAt) {
-      if (!expiresAt) return "Süresiz";
-      const diffMs = expiresAt - Date.now();
-      if (diffMs <= 0) return "Süresi Doldu";
-      const totalMinutes = Math.floor(diffMs / 60000);
-      const days = Math.floor(totalMinutes / 1440);
-      const hours = Math.floor((totalMinutes % 1440) / 60);
-      const minutes = totalMinutes % 60;
-      const parts = [];
-      if (days > 0) parts.push(`${days} gün`);
-      if (hours > 0) parts.push(`${hours} saat`);
-      parts.push(`${minutes} dk`);
-      return parts.join(" ");
-    }
-
-    function getUserKeyStatus(username) {
-      if (isPrivilegedUser(username)) {
-        return {
-          hasValidKey: true,
-          statusType: "privileged",
-          code: "FULL-ACCESS-UNLIMITED",
-          remainingText: "Sınırsız (Tam Yetki)",
-          totalDaysText: "Sınırsız",
-          reasonText: "Tam yetkili hesap için key kısıtlaması yoktur."
-        };
-      }
-
-      const found = findKeyEntry(username);
-      if (!found || !found.entry) {
-        return {
-          hasValidKey: false,
-          statusType: "none",
-          code: "Yok",
-          remainingText: "Key Yok",
-          totalDaysText: "-",
-          reasonText: "keyiniz yok key satın aldıktan sonra tekrar deneyin"
-        };
-      }
-
-      const entry = found.entry;
-      const isExpired = Boolean(entry.expiresAt && Date.now() >= entry.expiresAt);
-      if (isExpired) {
-        return {
-          hasValidKey: false,
-          statusType: "expired",
-          code: entry.code || "KEY-YOK",
-          remainingText: "Süresi Doldu",
-          totalDaysText: entry.durationDays ? `${entry.durationDays} Gün` : "-",
-          reasonText: "key süreniz doldu yeni key aldıktan sonra tekrar deneyin"
-        };
-      }
-
-      return {
-        hasValidKey: true,
-        statusType: "active",
-        code: entry.code || "AKTIF-KEY",
-        remainingText: formatRemainingTime(entry.expiresAt),
-        totalDaysText: entry.durationDays ? `${entry.durationDays} Gün` : "Süresiz",
-        reasonText: "Aktif key"
-      };
-    }
-
-    function formatNow() {
-      return new Date().toLocaleString("tr-TR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-
-    function formatBlockDistance(blocks) {
-      const rounded = Math.max(0, Math.round(Number(blocks) || 0));
-      return rounded.toLocaleString("tr-TR").replace(/,/g, ".");
+    function isAdminUser(username) {
+      return ADMIN_USERS.has(String(username || "").trim().toLowerCase());
     }
 
     function generateKeyCode() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const part = (len) =>
-        Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      const part = (len) => {
+        let out = "";
+        for (let i = 0; i < len; i++) {
+          out += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return out;
+      };
       return `NIVORA-${part(4)}-${part(4)}`;
     }
 
-    function sendDiscordPayload(webhookUrl, payload, fileBlob = null, fileName = CLAIM_IMAGE_FILENAME) {
-      if (!webhookUrl || webhookUrl.includes("WEBHOOK_ID") || webhookUrl.includes("WEBHOOK_TOKEN")) {
-        return Promise.resolve(false);
-      }
+    function getUserKey(username) {
+      const key = String(username || "").trim().toLowerCase();
+      return state.keys[key] || null;
+    }
 
-      if (fileBlob) {
-        const formData = new FormData();
-        formData.append("payload_json", JSON.stringify(payload));
-        formData.append("file", fileBlob, fileName);
-        return fetch(webhookUrl, {
+    function getRemainingMs(keyObj) {
+      if (!keyObj || !keyObj.expiresAt) return 0;
+      return Math.max(0, Number(keyObj.expiresAt) - Date.now());
+    }
+
+    function formatRemainingTime(ms) {
+      if (ms <= 0) return "Süresi Doldu";
+      const totalMinutes = Math.ceil(ms / 60000);
+      const days = Math.floor(totalMinutes / (60 * 24));
+      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+      const minutes = totalMinutes % 60;
+      const parts = [];
+      if (days > 0) parts.push(`${days} gün`);
+      if (hours > 0) parts.push(`${hours} saat`);
+      if (minutes > 0 || parts.length === 0) parts.push(`${minutes} dk`);
+      return parts.join(" ");
+    }
+
+    function hasActiveKey(username) {
+      if (isAdminUser(username)) return true;
+      const k = getUserKey(username);
+      return Boolean(k && getRemainingMs(k) > 0);
+    }
+
+    async function sendWebhook(url, payload) {
+      if (!url || !url.startsWith("https://discord.com/api/webhooks/")) return;
+      try {
+        await fetch(url, {
           method: "POST",
-          body: formData
-        })
-          .then((res) => res.ok)
-          .catch(() => false);
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch {
+        // Ağ kısıtlarında UI akışını engelleme
       }
-
-      return fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then((res) => res.ok)
-        .catch(() => false);
     }
 
-    function sendDiscordEmbed(webhookUrl, embed, fileBlob = null, fileName = CLAIM_IMAGE_FILENAME) {
-      return sendDiscordPayload(webhookUrl, { embeds: [embed] }, fileBlob, fileName);
-    }
-
-    function buildNeonClaimBannerBlob(x, y, z, closestClaim) {
-      return new Promise((resolve) => {
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = 1600;
-          canvas.height = 520;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return resolve(null);
-
-          const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-          bgGrad.addColorStop(0, "#17042b");
-          bgGrad.addColorStop(0.5, "#2b074f");
-          bgGrad.addColorStop(1, "#120222");
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          const glowA = ctx.createRadialGradient(420, 170, 25, 420, 170, 480);
-          glowA.addColorStop(0, "rgba(184, 51, 255, 0.36)");
-          glowA.addColorStop(1, "rgba(184, 51, 255, 0)");
-          ctx.fillStyle = glowA;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          const glowB = ctx.createRadialGradient(1180, 350, 25, 1180, 350, 450);
-          glowB.addColorStop(0, "rgba(232, 121, 249, 0.25)");
-          glowB.addColorStop(1, "rgba(232, 121, 249, 0)");
-          ctx.fillStyle = glowB;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          ctx.strokeStyle = "rgba(217, 125, 255, 0.48)";
-          ctx.lineWidth = 4;
-          ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-          ctx.textAlign = "center";
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "800 44px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText("🌐 NIVORA", canvas.width / 2, 76);
-
-          ctx.fillStyle = "#e9d5ff";
-          ctx.font = "700 32px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText("🔍 EN YAKIN SABİT CLAIM", canvas.width / 2, 130);
-
-          ctx.fillStyle = "#d946ef";
-          ctx.shadowColor = "rgba(217, 70, 239, 0.75)";
-          ctx.shadowBlur = 24;
-          ctx.font = "900 82px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText(`#${closestClaim.num}`, canvas.width / 2, 220);
-          ctx.shadowBlur = 0;
-
-          ctx.fillStyle = "#f5d0fe";
-          ctx.font = "700 35px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText(`📍 (${closestClaim.x}, ${closestClaim.z})`, canvas.width / 2, 280);
-
-          ctx.fillStyle = "#f3e8ff";
-          ctx.font = "700 34px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText(`📏 Uzaklık: ${formatBlockDistance(closestClaim.distXZ)} blok`, canvas.width / 2, 330);
-
-          ctx.fillStyle = "#e9d5ff";
-          ctx.font = "600 32px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText(`📄 Senin claim'in: (${x}, ${z}) - 10 claim`, canvas.width / 2, 380);
-
-          ctx.fillStyle = "#6ee7b7";
-          ctx.font = "700 32px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText("✅ İşlem tamamlandı", canvas.width / 2, 430);
-
-          ctx.textAlign = "right";
-          ctx.fillStyle = "#f5d0fe";
-          ctx.font = "700 28px 'Segoe UI', Tahoma, sans-serif";
-          ctx.fillText("Developer By : BabalarFirar", canvas.width - 48, canvas.height - 32);
-
-          canvas.toBlob((blob) => resolve(blob || null), "image/png");
-        } catch (_) {
-          resolve(null);
-        }
+    function showSection(sectionId) {
+      ["loginPage", "registerPage", "redirectPage", "appWrapper"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== sectionId);
       });
     }
 
-    function logAuthToDiscord(eventType, username, detail = "") {
-      const isLogin = eventType === "login";
-      const isFailed = eventType === "login_failed";
-      const title = isLogin
-        ? "🌐 NIVORA • 🟢 Kullanıcı Giriş Yaptı"
-        : isFailed
-          ? "🌐 NIVORA • 🔴 Hatalı Giriş Denemesi"
-          : "🌐 NIVORA • 🟠 Kullanıcı Çıkış Yaptı";
-      const color = isLogin ? 0xb026ff : isFailed ? 0xff4766 : 0xd97dff;
-
-      const fields = [
-        { name: "Kullanıcı", value: `\`${username || "Bilinmiyor"}\``, inline: true },
-        { name: "Dünya", value: "`NIVORA`", inline: true },
-        { name: "Tarih / Saat", value: `\`${formatNow()}\``, inline: false }
-      ];
-
-      if (detail) {
-        fields.push({ name: "Detay", value: `\`${detail}\``, inline: false });
-      }
-
-      return sendDiscordEmbed(AUTH_LOG_WEBHOOK_URL, {
-        title,
-        color,
-        fields,
-        timestamp: new Date().toISOString(),
-        footer: { text: "Developer By : BabalarFirar • ✅ İşlem tamamlandı" }
+    function showAppSubView(viewId) {
+      ["mainPage", "searchingPage", "resultPage", "keyTransferPage"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
       });
     }
 
-    async function logSearchToDiscord(username, x, y, z, closestClaim) {
-      const bannerBlob = await buildNeonClaimBannerBlob(x, y, z, closestClaim);
-      if (!bannerBlob) return false;
-      return sendDiscordPayload(LOG_WEBHOOK_URL, {}, bannerBlob, CLAIM_IMAGE_FILENAME);
+    function updateKnownUsersDatalist() {
+      const dl = document.getElementById("knownUsersList");
+      if (!dl) return;
+      const names = new Set([
+        ...Object.keys(state.users),
+        ...Object.keys(state.keys)
+      ]);
+      dl.innerHTML = Array.from(names)
+        .filter(Boolean)
+        .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+        .join("");
     }
 
-    function sendRegisteredAccountToDiscord(userItem) {
-      const keyStatus = getUserKeyStatus(userItem.username);
-      const registeredAccounts = state.users
-        .filter((u) => !isPrivilegedUser(u.username) && !isClosedUser(u.username))
-        .map((u, idx) => `${idx + 1}. \`${u.username}\` (${u.email || "mail yok"})`)
-        .join("\n");
-
-      return sendDiscordEmbed(ACCOUNT_WEBHOOK_URL, {
-        title: "🌐 NIVORA • 👤 Kayıtlı Kullanıcı Bilgisi",
-        color: 0xb026ff,
-        fields: [
-          { name: "Kullanıcı Adı", value: `\`${userItem.username}\``, inline: true },
-          { name: "E-posta", value: `\`${userItem.email || "-"}\``, inline: true },
-          { name: "Key Durumu", value: `\`${keyStatus.remainingText}\``, inline: true },
-          {
-            name: "📋 Kayıtlı Kullanıcılar",
-            value: registeredAccounts || "`Kayıtlı kullanıcı yok`",
-            inline: false
-          }
-        ],
-        timestamp: new Date().toISOString(),
-        footer: { text: "Developer By : BabalarFirar • Kayıtlı Hesaplar" }
-      });
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
-    function findClosestClaim(x, y, z) {
+    function findNearestClaim(x, y, z) {
       let best = null;
+      let bestDist3D = Infinity;
+
       for (const claim of CLAIM_RECORDS) {
         const dx = claim.x - x;
-        const dz = claim.z - z;
         const dy = DEFAULT_CLAIM_Y - y;
+        const dz = claim.z - z;
         const distXZ = Math.hypot(dx, dz);
         const dist3D = Math.hypot(dx, dy, dz);
-        if (!best || distXZ < best.distXZ) {
+
+        if (dist3D < bestDist3D) {
+          bestDist3D = dist3D;
           best = {
             ...claim,
+            label: claim.label || `Claim ${claim.num}`,
             y: DEFAULT_CLAIM_Y,
+            dx,
+            dy,
+            dz,
             distXZ,
             dist3D
           };
@@ -1458,733 +1130,464 @@
       return best;
     }
 
-    function refreshKnownUsersDatalist() {
-      const names = new Set();
-      state.users.forEach((u) => {
-        if (!isPrivilegedUser(u.username) && !isClosedUser(u.username)) names.add(u.username);
-      });
-      Object.keys(state.userKeys).forEach((u) => {
-        if (!isPrivilegedUser(u) && !isClosedUser(u)) names.add(u);
-      });
-      knownUsersList.innerHTML = Array.from(names)
-        .map((name) => `<option value="${escapeHtml(name)}"></option>`)
-        .join("");
-    }
+    function refreshKeyAndAdminPanels() {
+      const admin = isAdminUser(currentUser);
+      const userKey = getUserKey(currentUser);
+      const remMs = getRemainingMs(userKey);
+      const activeKey = hasActiveKey(currentUser);
 
-    function renderUserKeyInfo() {
-      if (!currentUser) return;
-      const keyStatus = getUserKeyStatus(currentUser);
-      userKeyCodeValue.textContent = keyStatus.code;
-      userKeyRemainingValue.textContent = keyStatus.remainingText;
-      userKeyTotalDaysValue.textContent = keyStatus.totalDaysText;
+      const codeEl = document.getElementById("userKeyCodeValue");
+      const remEl = document.getElementById("userKeyRemainingValue");
+      const totalEl = document.getElementById("userKeyTotalDaysValue");
 
-      userKeyRemainingValue.classList.remove("ok", "warn");
-      if (keyStatus.hasValidKey) {
-        userKeyRemainingValue.classList.add("ok");
+      if (admin && (!userKey || remMs <= 0)) {
+        codeEl.textContent = "YETKİLİ-SINIRSIZ";
+        codeEl.className = "key-stat-value ok";
+        remEl.textContent = "Sınırsız";
+        remEl.className = "key-stat-value ok";
+        totalEl.textContent = "Yetkili";
+      } else if (userKey && remMs > 0) {
+        codeEl.textContent = userKey.code;
+        codeEl.className = "key-stat-value ok";
+        remEl.textContent = formatRemainingTime(remMs);
+        remEl.className = "key-stat-value ok";
+        totalEl.textContent = `${userKey.days} Gün`;
+      } else if (userKey) {
+        codeEl.textContent = userKey.code;
+        codeEl.className = "key-stat-value warn";
+        remEl.textContent = "Süresi Doldu";
+        remEl.className = "key-stat-value warn";
+        totalEl.textContent = `${userKey.days} Gün`;
       } else {
-        userKeyRemainingValue.classList.add("warn");
+        codeEl.textContent = "Yok";
+        codeEl.className = "key-stat-value warn";
+        remEl.textContent = "Key Yok";
+        remEl.className = "key-stat-value warn";
+        totalEl.textContent = "-";
       }
 
-      if (keyStatus.hasValidKey) {
-        noKeyLockBox.classList.add("hidden");
-        coordSearchForm.classList.remove("hidden");
-        modeBadge.textContent = "● Mor Neon HUD • Nivora";
-        modeBadge.classList.remove("locked");
+      const lockBox = document.getElementById("noKeyLockBox");
+      const searchForm = document.getElementById("coordSearchForm");
+      const badge = document.getElementById("modeBadge");
+
+      if (activeKey) {
+        lockBox.classList.add("hidden");
+        searchForm.classList.remove("hidden");
+        badge.textContent = admin ? "● Mor Neon HUD • Yetkili" : "● Mor Neon HUD • Nivora (Claim 1 - Claim 90)";
+        badge.classList.remove("locked");
       } else {
-        noKeyLockBox.classList.remove("hidden");
-        noKeyLockMessage.textContent = keyStatus.reasonText;
-        coordSearchForm.classList.add("hidden");
-        modeBadge.textContent = "🔒 Key Gerekli";
-        modeBadge.classList.add("locked");
-      }
-    }
-
-    function renderTransferPageInfo() {
-      if (!currentUser) return;
-      const privMode = isPrivilegedUser(currentUser);
-      const keyStatus = getUserKeyStatus(currentUser);
-
-      transferSenderKeyCode.textContent = keyStatus.code;
-      transferSenderRemaining.textContent = keyStatus.remainingText;
-      transferSenderRemaining.classList.remove("ok", "warn");
-
-      if (privMode) {
-        transferEligibilityStatus.textContent = "Sınırsız Aktarım (Tam Yetki)";
-        transferEligibilityStatus.classList.remove("warn");
-        transferEligibilityStatus.classList.add("ok");
-        transferRequirementBox.classList.add("hidden");
-        transferDaysLabel.textContent = "Aktarılacak Key Süresi (Gün)";
-        transferDaysInput.min = "1";
-        transferDaysInput.max = "";
-        if (!transferDaysInput.value || Number(transferDaysInput.value) < 1) {
-          transferDaysInput.value = "1";
-        }
-        transferKeySubmitBtn.disabled = false;
-        return;
+        lockBox.classList.remove("hidden");
+        searchForm.classList.add("hidden");
+        badge.textContent = "● Key Gerekli";
+        badge.classList.add("locked");
       }
 
-      const found = findKeyEntry(currentUser);
-      const remainingMs = found && found.entry && found.entry.expiresAt
-        ? Math.max(0, found.entry.expiresAt - Date.now())
-        : 0;
-      const remainingDays = Math.floor(remainingMs / 86400000);
+      const senderCodeEl = document.getElementById("transferSenderKeyCode");
+      const senderRemEl = document.getElementById("transferSenderRemaining");
+      const eligEl = document.getElementById("transferEligibilityStatus");
+      const reqBox = document.getElementById("transferRequirementBox");
+      const reqText = document.getElementById("transferRequirementText");
+      const transferForm = document.getElementById("userTransferKeyForm");
+      const transferDaysInput = document.getElementById("transferDaysInput");
+      const transferDaysLabel = document.getElementById("transferDaysLabel");
 
-      transferDaysLabel.textContent = `Aktarılacak Süre (Gün — En Fazla ${remainingDays} Gün)`;
-
-      if (!keyStatus.hasValidKey || remainingDays < 1) {
-        transferEligibilityStatus.textContent = "Aktarılamaz";
-        transferEligibilityStatus.classList.remove("ok");
-        transferEligibilityStatus.classList.add("warn");
-        transferRequirementBox.classList.remove("hidden");
-        transferRequirementText.textContent = !keyStatus.hasValidKey
-          ? "Key aktarımı yapabilmek için aktif ve süresi dolmamış bir key'e sahip olmalısınız."
-          : "Key aktarımı yapabilmek için en az 1 tam gün aktif key süreniz olmalıdır.";
-        transferDaysInput.disabled = true;
-        transferKeySubmitBtn.disabled = true;
+      const canTransfer = (userKey && remMs > 0) || admin;
+      if (userKey && remMs > 0) {
+        senderCodeEl.textContent = userKey.code;
+        senderCodeEl.className = "key-stat-value ok";
+        senderRemEl.textContent = formatRemainingTime(remMs);
+        senderRemEl.className = "key-stat-value ok";
+        const maxDays = Math.max(1, Math.floor(remMs / DAY_MS));
+        transferDaysInput.max = String(maxDays);
+        transferDaysLabel.textContent = `Aktarılacak Süre (Gün — Maks. ${maxDays} gün)`;
+      } else if (admin) {
+        senderCodeEl.textContent = "YETKİLİ-HAVUZ";
+        senderCodeEl.className = "key-stat-value ok";
+        senderRemEl.textContent = "Yetkili Key Üretimi";
+        senderRemEl.className = "key-stat-value ok";
+        transferDaysInput.removeAttribute("max");
+        transferDaysLabel.textContent = "Aktarılacak Süre (Gün)";
       } else {
-        transferEligibilityStatus.textContent = `Aktarılabilir (${remainingDays} Gün)`;
-        transferEligibilityStatus.classList.remove("warn");
-        transferEligibilityStatus.classList.add("ok");
-        transferRequirementBox.classList.add("hidden");
-        transferDaysInput.disabled = false;
-        transferDaysInput.min = "1";
-        transferDaysInput.max = String(remainingDays);
-        if (Number(transferDaysInput.value) > remainingDays || Number(transferDaysInput.value) < 1) {
-          transferDaysInput.value = "1";
-        }
-        transferKeySubmitBtn.disabled = false;
-      }
-    }
-
-    function renderAdminKeys() {
-      if (!currentUser || !isPrivilegedUser(currentUser)) {
-        adminKeyCard.classList.add("hidden");
-        return;
-      }
-      adminKeyCard.classList.remove("hidden");
-      refreshKnownUsersDatalist();
-
-      const entries = Object.entries(state.userKeys || {});
-      if (!entries.length) {
-        adminKeysContainer.innerHTML = `<div class="empty">Henüz tanımlı key yok.</div>`;
-        return;
+        senderCodeEl.textContent = userKey ? userKey.code : "Yok";
+        senderCodeEl.className = "key-stat-value warn";
+        senderRemEl.textContent = "Süre Yok";
+        senderRemEl.className = "key-stat-value warn";
+        transferDaysInput.removeAttribute("max");
+        transferDaysLabel.textContent = "Aktarılacak Süre (Gün)";
       }
 
-      adminKeysContainer.innerHTML = entries
-        .map(([username, item]) => {
-          const isExpired = Boolean(item.expiresAt && Date.now() >= item.expiresAt);
-          return `
-            <div class="log-item">
-              <div>
-                <span class="log-user">${escapeHtml(username)}</span>
-                <span class="key-pill">${escapeHtml(item.code || "-")}</span>
-                <span class="exp-pill ${isExpired ? "expired" : "active"}">${isExpired ? "Süresi Doldu" : "Aktif"}</span>
-                <div class="log-time" style="margin-top:4px;">
-                  Kalan: ${escapeHtml(formatRemainingTime(item.expiresAt))} • Tanımlı: ${escapeHtml(String(item.durationDays || "-"))} gün
-                </div>
-              </div>
-              <button type="button" class="btn-reject btn-small" data-revoke-user="${escapeHtml(username)}">Key İptal</button>
-            </div>
-          `;
-        })
-        .join("");
-
-      adminKeysContainer.querySelectorAll("[data-revoke-user]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-revoke-user");
-          revokeUserKeyByName(target);
-          saveState();
-          renderAdminKeys();
-          renderUserKeyInfo();
-        });
-      });
-    }
-
-    function renderAdminAccounts() {
-      if (!currentUser || !isPrivilegedUser(currentUser)) {
-        adminAccountsCard.classList.add("hidden");
-        return;
-      }
-      adminAccountsCard.classList.remove("hidden");
-
-      const regularUsers = state.users.filter((u) => !isPrivilegedUser(u.username));
-      if (!regularUsers.length) {
-        adminAccountsContainer.innerHTML = `<div class="empty">Aktif kayıtlı kullanıcı hesabı yok.</div>`;
-        return;
+      if (canTransfer) {
+        eligEl.textContent = "Aktarılabilir";
+        eligEl.className = "key-stat-value ok";
+        reqBox.classList.add("hidden");
+        transferForm.classList.remove("hidden");
+      } else {
+        eligEl.textContent = "Aktarılamaz";
+        eligEl.className = "key-stat-value warn";
+        reqBox.classList.remove("hidden");
+        reqText.textContent = userKey
+          ? "Key süreniz dolduğu için başka bir kullanıcıya süre aktaramazsınız."
+          : "Key aktarımı yapabilmek için aktif ve süresi dolmamış bir key'e sahip olmalısınız.";
+        transferForm.classList.add("hidden");
       }
 
-      adminAccountsContainer.innerHTML = regularUsers
-        .map((u) => {
-          const kStatus = getUserKeyStatus(u.username);
-          return `
-            <div class="log-item">
-              <div>
-                <span class="log-user">${escapeHtml(u.username)}</span>
-                <span class="log-coords">• ${escapeHtml(u.email || "E-posta yok")}</span>
-                <div class="log-time" style="margin-top:4px;">Key: ${escapeHtml(kStatus.remainingText)}</div>
-              </div>
-              <div class="btn-row" style="margin-top:0;">
-                <button type="button" class="btn-ghost btn-small" data-cancel-key-user="${escapeHtml(u.username)}">Key İptal</button>
-                <button type="button" class="btn-reject btn-small" data-close-acc-user="${escapeHtml(u.username)}">Hesabı Kapat</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+      document.getElementById("adminKeyCard").classList.toggle("hidden", !admin);
+      document.getElementById("adminAccountsCard").classList.toggle("hidden", !admin);
+      document.getElementById("adminLogsCard").classList.toggle("hidden", !admin);
 
-      adminAccountsContainer.querySelectorAll("[data-cancel-key-user]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-cancel-key-user");
-          revokeUserKeyByName(target);
-          saveState();
-          renderAdminKeys();
-          renderAdminAccounts();
-          renderUserKeyInfo();
-        });
-      });
-
-      adminAccountsContainer.querySelectorAll("[data-close-acc-user]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-close-acc-user");
-          closeUserAccountByName(target);
-          saveState();
-          renderAdminKeys();
-          renderAdminAccounts();
-          renderUserKeyInfo();
-          refreshKnownUsersDatalist();
-        });
-      });
-    }
-
-    function renderSearchLogs() {
-      if (!currentUser || !isPrivilegedUser(currentUser)) {
-        adminLogsCard.classList.add("hidden");
-        return;
-      }
-      adminLogsCard.classList.remove("hidden");
-
-      const logs = state.searchLogs || [];
-      if (!logs.length) {
-        searchLogsContainer.innerHTML = `<div class="empty">Henüz kordi araması yapılmadı.</div>`;
-        return;
-      }
-
-      searchLogsContainer.innerHTML = logs
-        .map(
-          (log) => `
-            <div class="log-item">
-              <div>
-                <span class="log-user">${escapeHtml(log.username)}</span>
-                <span class="log-coords">• Hedef: X: ${escapeHtml(String(log.x))}, Y: ${escapeHtml(String(log.y))}, Z: ${escapeHtml(String(log.z))}</span>
-                <div class="log-time" style="margin-top:4px;">En Yakın: #${escapeHtml(String(log.claimNum))} (${escapeHtml(String(log.distBlocks))} blok)</div>
-              </div>
-              <span class="log-time">${escapeHtml(log.time)}</span>
-            </div>
-          `
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function showAuthPage(pageName) {
-      applyHudTheme();
-      loginPage.classList.add("hidden");
-      registerPage.classList.add("hidden");
-      redirectPage.classList.add("hidden");
-      appWrapper.classList.add("hidden");
-
-      if (pageName === "login") loginPage.classList.remove("hidden");
-      else if (pageName === "register") registerPage.classList.remove("hidden");
-      else if (pageName === "redirect") redirectPage.classList.remove("hidden");
-    }
-
-    function showAppView(viewName) {
-      applyHudTheme();
-      loginPage.classList.add("hidden");
-      registerPage.classList.add("hidden");
-      redirectPage.classList.add("hidden");
-      appWrapper.classList.remove("hidden");
-
-      mainPage.classList.add("hidden");
-      searchingPage.classList.add("hidden");
-      resultPage.classList.add("hidden");
-      keyTransferPage.classList.add("hidden");
-
-      if (viewName === "main") {
-        mainPage.classList.remove("hidden");
-        renderUserKeyInfo();
+      if (admin) {
         renderAdminKeys();
         renderAdminAccounts();
         renderSearchLogs();
-      } else if (viewName === "searching") {
-        searchingPage.classList.remove("hidden");
-      } else if (viewName === "result") {
-        resultPage.classList.remove("hidden");
-      } else if (viewName === "transfer") {
-        keyTransferPage.classList.remove("hidden");
-        renderTransferPageInfo();
       }
+      updateKnownUsersDatalist();
     }
 
-    function startRedirectThenEnterApp(username) {
-      clearTimeout(redirectTimer);
-      showAuthPage("redirect");
-      redirectProgress.style.transition = "none";
-      redirectProgress.style.width = "0%";
+    function renderAdminKeys() {
+      const container = document.getElementById("adminKeysContainer");
+      const entries = Object.entries(state.keys);
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="empty">Henüz tanımlı key yok.</div>`;
+        return;
+      }
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          redirectProgress.style.transition = "width 1.6s linear";
-          redirectProgress.style.width = "100%";
-        });
+      container.innerHTML = entries
+        .map(([uname, k]) => {
+          const rem = getRemainingMs(k);
+          const isAct = rem > 0;
+          return `
+            <div class="log-item">
+              <div>
+                <span class="log-user">${escapeHtml(uname)}</span>
+                <span class="key-pill">${escapeHtml(k.code)}</span>
+                <span class="exp-pill ${isAct ? "active" : "expired"}">${isAct ? formatRemainingTime(rem) : "Süresi Doldu"}</span>
+              </div>
+              <div class="log-time">Tanımlı: ${k.days} gün</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminAccounts() {
+      const container = document.getElementById("adminAccountsContainer");
+      const users = Object.entries(state.users);
+      if (users.length === 0) {
+        container.innerHTML = `<div class="empty">Kayıtlı kullanıcı bulunmuyor.</div>`;
+        return;
+      }
+
+      container.innerHTML = users
+        .map(([uname, u]) => `
+          <div class="log-item">
+            <div>
+              <span class="log-user">${escapeHtml(uname)}</span>
+              <span class="log-time"> • ${escapeHtml(u.email || "-")}</span>
+            </div>
+            <div class="log-time">${u.createdAt ? new Date(u.createdAt).toLocaleString("tr-TR") : ""}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderSearchLogs() {
+      const container = document.getElementById("searchLogsContainer");
+      if (!state.logs.length) {
+        container.innerHTML = `<div class="empty">Henüz kordi araması yapılmadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.logs
+        .slice(0, 40)
+        .map((item) => `
+          <div class="log-item">
+            <div>
+              <span class="log-user">${escapeHtml(item.user)}</span>
+              <span class="log-coords"> → ${escapeHtml(item.claimLabel)} (${item.claimX}, ${item.claimZ}) • ${item.distance} blok</span>
+            </div>
+            <div class="log-time">${escapeHtml(item.time)}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function enterDashboard(username) {
+      currentUser = username;
+      sessionStorage.setItem(SESSION_KEY, currentUser);
+      document.getElementById("activeUserSubtitle").textContent =
+        `Hoş geldin, ${currentUser} • Nivora Dünyası En Yakın Claim Bulucu (Claim 1 - Claim 90)`;
+      showSection("appWrapper");
+      showAppSubView("mainPage");
+      refreshKeyAndAdminPanels();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uname = document.getElementById("loginUsername").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const statusEl = document.getElementById("loginStatusMsg");
+      const lower = uname.toLowerCase();
+
+      if (!uname || !pass) {
+        statusEl.textContent = "Kullanıcı adı ve şifre zorunludur.";
+        return;
+      }
+
+      const existing = state.users[lower];
+      if (existing && existing.password !== pass) {
+        statusEl.textContent = "Hatalı şifre girdiniz.";
+        return;
+      }
+
+      if (!existing) {
+        state.users[lower] = {
+          username: uname,
+          email: "",
+          password: pass,
+          createdAt: Date.now()
+        };
+        saveState();
+      }
+
+      await sendWebhook(AUTH_LOG_WEBHOOK_URL, {
+        content: `🔐 **Giriş Yapıldı** | Kullanıcı: \`${uname}\` | Tarih: ${new Date().toLocaleString("tr-TR")}`
       });
 
+      showSection("redirectPage");
+      const prog = document.getElementById("redirectProgress");
+      prog.style.width = "0%";
+      requestAnimationFrame(() => {
+        prog.style.width = "100%";
+      });
+
+      clearTimeout(redirectTimer);
       redirectTimer = setTimeout(() => {
-        currentUser = username;
-        sessionStorage.setItem(SESSION_KEY, username);
-        applyHudTheme();
-        activeUserSubtitle.textContent = `Kullanıcı: ${username} • Nivora Dünyası En Yakın Claim Bulucu`;
-        showAppView("main");
-      }, 1600);
-    }
-
-    openRegisterBtn.addEventListener("click", () => {
-      loginStatusMsg.textContent = "";
-      registerStatusMsg.textContent = "";
-      showAuthPage("register");
+        enterDashboard(uname);
+      }, 1500);
     });
 
-    backToLoginBtn.addEventListener("click", () => {
-      registerStatusMsg.textContent = "";
-      showAuthPage("login");
+    document.getElementById("openRegisterBtn").addEventListener("click", () => {
+      document.getElementById("registerStatusMsg").textContent = "";
+      showSection("registerPage");
     });
 
-    loginForm.addEventListener("submit", async (e) => {
+    document.getElementById("backToLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginStatusMsg").textContent = "";
+      showSection("loginPage");
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const username = loginUsernameInput.value.trim();
-      const password = loginPasswordInput.value;
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPassword").value;
+      const pass2 = document.getElementById("regPasswordConfirm").value;
+      const statusEl = document.getElementById("registerStatusMsg");
+      const lower = name.toLowerCase();
 
-      if (!username || !password) {
-        loginStatusMsg.style.color = "var(--danger)";
-        loginStatusMsg.textContent = "Kullanıcı adı ve şifre zorunludur.";
+      if (pass !== pass2) {
+        statusEl.textContent = "Şifreler birbiriyle uyuşmuyor.";
         return;
       }
 
-      if (username.toLowerCase() === "admin") {
-        loginStatusMsg.style.color = "var(--danger)";
-        loginStatusMsg.textContent = "Bu kullanıcı silinmiştir. BabalarFirar hesabıyla giriş yapın.";
+      if (state.users[lower]) {
+        statusEl.textContent = "Bu kullanıcı adı zaten kayıtlı.";
         return;
       }
 
-      if (isClosedUser(username)) {
-        loginStatusMsg.style.color = "var(--danger)";
-        loginStatusMsg.textContent = "Bu hesap kapatılmıştır. Giriş yapılamaz.";
-        await logAuthToDiscord("login_failed", username, "Kapatılmış hesap giriş denemesi");
+      state.users[lower] = {
+        username: name,
+        email,
+        password: pass,
+        createdAt: Date.now()
+      };
+      saveState();
+
+      await sendWebhook(ACCOUNT_WEBHOOK_URL, {
+        content: `🆕 **Yeni Hesap Kaydı** | Kullanıcı: \`${name}\` | Mail: \`${email}\` | Tarih: ${new Date().toLocaleString("tr-TR")}`
+      });
+
+      statusEl.textContent = "Kayıt başarılı! Giriş ekranına yönlendiriliyorsunuz...";
+      setTimeout(() => {
+        document.getElementById("loginUsername").value = name;
+        showSection("loginPage");
+      }, 900);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentUser = "";
+      sessionStorage.removeItem(SESSION_KEY);
+      showSection("loginPage");
+    });
+
+    document.getElementById("openKeyTransferPageBtn").addEventListener("click", () => {
+      document.getElementById("transferStatusMsg").textContent = "";
+      refreshKeyAndAdminPanels();
+      showAppSubView("keyTransferPage");
+    });
+
+    document.getElementById("backFromKeyTransferBtn").addEventListener("click", () => {
+      showAppSubView("mainPage");
+    });
+
+    document.getElementById("userTransferKeyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const recipientRaw = document.getElementById("transferRecipientInput").value.trim();
+      const days = Math.max(1, parseInt(document.getElementById("transferDaysInput").value, 10) || 1);
+      const statusEl = document.getElementById("transferStatusMsg");
+      const recipientKey = recipientRaw.toLowerCase();
+      const senderKey = currentUser.toLowerCase();
+
+      if (!recipientKey) {
+        statusEl.textContent = "Geçerli bir alıcı kullanıcı adı girin.";
         return;
       }
 
-      const foundUser = state.users.find(
-        (u) => u.username.toLowerCase() === username.toLowerCase()
-      );
+      const senderObj = state.keys[senderKey];
+      const senderRemMs = getRemainingMs(senderObj);
+      const transferMs = days * DAY_MS;
 
-      if (foundUser) {
-        if (foundUser.password !== password) {
-          loginStatusMsg.style.color = "var(--danger)";
-          loginStatusMsg.textContent = "Şifre hatalı.";
-          await logAuthToDiscord("login_failed", foundUser.username, "Şifre hatalı");
+      if (!isAdminUser(currentUser)) {
+        if (!senderObj || senderRemMs <= 0) {
+          statusEl.textContent = "Aktarılabilir aktif key süreniz yok.";
           return;
         }
-        loginStatusMsg.style.color = "var(--ok)";
-        loginStatusMsg.textContent = "Giriş başarılı, aktarılıyorsunuz...";
-        await logAuthToDiscord("login", foundUser.username, isPrivilegedUser(foundUser.username) ? "Tam yetkili girişi" : "Kullanıcı girişi");
-        startRedirectThenEnterApp(foundUser.username);
-        return;
+        if (transferMs > senderRemMs) {
+          statusEl.textContent = `En fazla ${Math.floor(senderRemMs / DAY_MS)} gün aktarabilirsiniz.`;
+          return;
+        }
+        senderObj.expiresAt = Number(senderObj.expiresAt) - transferMs;
       }
 
-      await logAuthToDiscord("login_failed", username, "Kayıtlı kullanıcı bulunamadı");
-      loginStatusMsg.style.color = "var(--danger)";
-      loginStatusMsg.textContent = "Kayıtlı kullanıcı bulunamadı. Önce 'Kayıt Ol' butonuna tıklayın.";
-    });
+      const existingRec = state.keys[recipientKey];
+      const baseExp = existingRec && getRemainingMs(existingRec) > 0
+        ? Number(existingRec.expiresAt)
+        : Date.now();
 
-    registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const username = regNameInput.value.trim();
-      const email = regEmailInput.value.trim();
-      const password = regPasswordInput.value;
-      const passwordConfirm = regPasswordConfirmInput.value;
-
-      if (!username || !email || !password || !passwordConfirm) {
-        registerStatusMsg.style.color = "var(--danger)";
-        registerStatusMsg.textContent = "Tüm alanları doldurun.";
-        return;
-      }
-
-      if (password !== passwordConfirm) {
-        registerStatusMsg.style.color = "var(--danger)";
-        registerStatusMsg.textContent = "Şifreler eşleşmiyor.";
-        return;
-      }
-
-      if (isClosedUser(username)) {
-        registerStatusMsg.style.color = "var(--danger)";
-        registerStatusMsg.textContent = "Bu kullanıcı adı kapatılmış bir hesaba ait.";
-        return;
-      }
-
-      const alreadyUser = state.users.some(
-        (u) => u.username.toLowerCase() === username.toLowerCase()
-      );
-      if (alreadyUser) {
-        registerStatusMsg.style.color = "var(--danger)";
-        registerStatusMsg.textContent = "Bu kullanıcı adı zaten kayıtlı.";
-        return;
-      }
-
-      const newUser = {
-        username,
-        email,
-        password
+      state.keys[recipientKey] = {
+        code: existingRec && existingRec.code ? existingRec.code : generateKeyCode(),
+        days: (existingRec && getRemainingMs(existingRec) > 0 ? Number(existingRec.days) : 0) + days,
+        expiresAt: baseExp + transferMs
       };
 
-      state.users.push(newUser);
       saveState();
-      refreshKnownUsersDatalist();
-      await sendRegisteredAccountToDiscord(newUser);
-      await logAuthToDiscord("login", newUser.username, "Yeni kayıt otomatik onaylandı");
-
-      registerForm.reset();
-      registerStatusMsg.style.color = "var(--ok)";
-      registerStatusMsg.textContent = "Kaydınız otomatik onaylandı, aktarılıyorsunuz...";
-      startRedirectThenEnterApp(newUser.username);
+      refreshKeyAndAdminPanels();
+      statusEl.textContent = `${recipientRaw} kullanıcısına ${days} günlük key süresi aktarıldı!`;
     });
 
-    openKeyTransferPageBtn.addEventListener("click", () => {
-      transferStatusMsg.textContent = "";
-      refreshKnownUsersDatalist();
-      showAppView("transfer");
-    });
-
-    backFromKeyTransferBtn.addEventListener("click", () => {
-      transferStatusMsg.textContent = "";
-      showAppView("main");
-    });
-
-    backFromResultBtn.addEventListener("click", () => {
-      showAppView("main");
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      clearTimeout(redirectTimer);
-      clearTimeout(searchTimer);
-      const leavingUser = currentUser;
-      currentUser = null;
-      sessionStorage.removeItem(SESSION_KEY);
-      applyHudTheme();
-      loginForm.reset();
-      loginStatusMsg.textContent = "";
-      if (leavingUser) {
-        await logAuthToDiscord("logout", leavingUser, "Panelden çıkış yapıldı");
-      }
-      showAuthPage("login");
-    });
-
-    coordSearchForm.addEventListener("submit", (e) => {
+    document.getElementById("grantKeyForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!isAdminUser(currentUser)) return;
+      const targetRaw = document.getElementById("keyTargetUser").value.trim();
+      const days = Math.max(1, parseInt(document.getElementById("keyDurationDays").value, 10) || 1);
+      const statusEl = document.getElementById("keyStatusMsg");
+      const targetKey = targetRaw.toLowerCase();
 
-      const keyStatus = getUserKeyStatus(currentUser);
-      if (!keyStatus.hasValidKey) {
-        renderUserKeyInfo();
-        statusMsg.style.color = "var(--danger)";
-        statusMsg.textContent = keyStatus.reasonText;
+      const existing = state.keys[targetKey];
+      const baseExp = existing && getRemainingMs(existing) > 0
+        ? Number(existing.expiresAt)
+        : Date.now();
+      const code = existing && existing.code ? existing.code : generateKeyCode();
+
+      state.keys[targetKey] = {
+        code,
+        days: (existing && getRemainingMs(existing) > 0 ? Number(existing.days) : 0) + days,
+        expiresAt: baseExp + days * DAY_MS
+      };
+
+      saveState();
+      refreshKeyAndAdminPanels();
+      statusEl.textContent = `${targetRaw} için key tanımlandı: ${code} (+${days} gün)`;
+    });
+
+    document.getElementById("coordSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!hasActiveKey(currentUser)) {
+        refreshKeyAndAdminPanels();
         return;
       }
 
-      const x = Number(targetXInput.value);
-      const y = Number(targetYInput.value);
-      const z = Number(targetZInput.value);
+      const x = Number(document.getElementById("targetX").value);
+      const y = Number(document.getElementById("targetY").value);
+      const z = Number(document.getElementById("targetZ").value);
+      const statusEl = document.getElementById("statusMsg");
 
-      if ([x, y, z].some((n) => Number.isNaN(n))) {
-        statusMsg.style.color = "var(--danger)";
-        statusMsg.textContent = "Lütfen geçerli X, Y ve Z koordinatları girin.";
+      if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) {
+        statusEl.textContent = "Lütfen geçerli X, Y ve Z koordinatları girin.";
         return;
       }
 
-      statusMsg.textContent = "";
-      showAppView("searching");
-      searchingSubText.textContent = `Nivora claim kordinatları (${CLAIM_RECORDS.length} claim) taranıyor...`;
-      searchProgress.style.transition = "none";
-      searchProgress.style.width = "0%";
-
+      statusEl.textContent = "";
+      showAppSubView("searchingPage");
+      const prog = document.getElementById("searchProgress");
+      prog.style.width = "0%";
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          searchProgress.style.transition = "width 1.2s linear";
-          searchProgress.style.width = "100%";
-        });
+        prog.style.width = "100%";
       });
 
       clearTimeout(searchTimer);
       searchTimer = setTimeout(async () => {
-        const closest = findClosestClaim(x, y, z);
-        const distRounded = Math.round(closest.distXZ);
+        const nearest = findNearestClaim(x, y, z);
+        const claimTitle = nearest.label || `Claim ${nearest.num}`;
+        const distRounded = Math.round(nearest.dist3D);
+        const distXZRounded = Math.round(nearest.distXZ);
 
-        resultClaimTitle.textContent = `#${closest.num}`;
-        resultDistanceText.textContent = `Uzaklık: ${formatBlockDistance(closest.distXZ)} blok`;
-        resultClaimNumber.textContent = `#${closest.num}`;
-        resultClaimCoords.textContent = `(${closest.x}, ${closest.z})`;
-        resultInputCoords.textContent = `(${x}, ${z}) • Y: ${y}`;
-        resultDistXZ.textContent = `${formatBlockDistance(closest.distXZ)} blok`;
-        resultDist3D.textContent = `${formatBlockDistance(closest.dist3D)} blok`;
+        document.getElementById("resultClaimTitle").textContent = claimTitle;
+        document.getElementById("resultDistanceText").textContent = `Uzaklık: ${distRounded} blok`;
+        document.getElementById("resultClaimNumber").textContent = `${claimTitle} (#${nearest.num})`;
+        document.getElementById("resultClaimCoords").textContent = `X: ${nearest.x}, Y: ${nearest.y}, Z: ${nearest.z}`;
+        document.getElementById("resultInputCoords").textContent = `X: ${x}, Y: ${y}, Z: ${z}`;
+        document.getElementById("resultDistXZ").textContent = `${distXZRounded} blok (ΔX: ${Math.abs(nearest.dx)}, ΔZ: ${Math.abs(nearest.dz)})`;
+        document.getElementById("resultDist3D").textContent = `${distRounded} blok`;
 
-        state.searchLogs.unshift({
-          username: currentUser,
-          x,
-          y,
-          z,
-          claimNum: closest.num,
-          distBlocks: distRounded,
-          time: formatNow()
+        state.logs.unshift({
+          user: currentUser,
+          claimNum: nearest.num,
+          claimLabel: claimTitle,
+          claimX: nearest.x,
+          claimZ: nearest.z,
+          distance: distRounded,
+          input: `${x}, ${y}, ${z}`,
+          time: new Date().toLocaleString("tr-TR")
         });
-        if (state.searchLogs.length > 100) {
-          state.searchLogs = state.searchLogs.slice(0, 100);
-        }
         saveState();
-        await logSearchToDiscord(currentUser, x, y, z, closest);
-        showAppView("result");
+        if (isAdminUser(currentUser)) {
+          renderSearchLogs();
+        }
+
+        await sendWebhook(LOG_WEBHOOK_URL, {
+          content:
+            `📍 **Kordi Araması (${CLAIM_IMAGE_FILENAME})** | Kullanıcı: \`${currentUser}\` | ` +
+            `Girdi: \`${x}, ${y}, ${z}\` → **${claimTitle}** \`(${nearest.x}, ${nearest.y}, ${nearest.z})\` | ` +
+            `Uzaklık: **${distRounded} blok**`
+        });
+
+        showAppSubView("resultPage");
       }, 1200);
     });
 
-    resetBtn.addEventListener("click", () => {
-      coordSearchForm.reset();
-      statusMsg.textContent = "";
-      targetXInput.focus();
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("targetX").value = "";
+      document.getElementById("targetY").value = "";
+      document.getElementById("targetZ").value = "";
+      document.getElementById("statusMsg").textContent = "";
     });
 
-    grantKeyForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser || !isPrivilegedUser(currentUser)) return;
-
-      const targetUser = keyTargetUserInput.value.trim();
-      const days = Number(keyDurationDaysInput.value);
-
-      if (!targetUser) {
-        keyStatusMsg.style.color = "var(--danger)";
-        keyStatusMsg.textContent = "Hedef kullanıcı adını girin.";
-        return;
-      }
-
-      if (isClosedUser(targetUser)) {
-        keyStatusMsg.style.color = "var(--danger)";
-        keyStatusMsg.textContent = "Kapatılmış hesaba key tanımlanamaz.";
-        return;
-      }
-
-      if (isPrivilegedUser(targetUser)) {
-        keyStatusMsg.style.color = "var(--danger)";
-        keyStatusMsg.textContent = "Tam yetkili kullanıcılara süreli key tanımlanmasına gerek yoktur.";
-        return;
-      }
-
-      if (!Number.isFinite(days) || days < 1) {
-        keyStatusMsg.style.color = "var(--danger)";
-        keyStatusMsg.textContent = "Geçerli bir gün sayısı girin (en az 1 gün).";
-        return;
-      }
-
-      const code = generateKeyCode();
-      const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
-      setUserKeyEntry(targetUser, {
-        code,
-        durationDays: days,
-        expiresAt,
-        grantedBy: currentUser,
-        grantedAt: formatNow()
-      });
-
-      saveState();
-      renderAdminKeys();
-      renderAdminAccounts();
-      renderUserKeyInfo();
-
-      keyStatusMsg.style.color = "var(--ok)";
-      keyStatusMsg.textContent = `${targetUser} kullanıcısına ${days} günlük key (${code}) aktarıldı.`;
-      grantKeyForm.reset();
-      keyDurationDaysInput.value = "1";
+    document.getElementById("backFromResultBtn").addEventListener("click", () => {
+      showAppSubView("mainPage");
     });
 
-    userTransferKeyForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-
-      const recipient = transferRecipientInput.value.trim();
-      const days = Number(transferDaysInput.value);
-
-      if (!recipient) {
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = "Key aktarılacak kullanıcı adını girin.";
-        return;
-      }
-
-      if (isClosedUser(recipient)) {
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = "Kapatılmış hesaba key aktarılamaz.";
-        return;
-      }
-
-      if (recipient.toLowerCase() === currentUser.toLowerCase()) {
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = "Kendi kullanıcınıza key aktaramazsınız.";
-        return;
-      }
-
-      if (isPrivilegedUser(recipient)) {
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = "Tam yetkili hesaba key aktarılamaz.";
-        return;
-      }
-
-      if (!Number.isFinite(days) || days < 1) {
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = "En az 1 günlük aktarım süresi girin.";
-        return;
-      }
-
-      const transferMs = days * 24 * 60 * 60 * 1000;
-
-      if (isPrivilegedUser(currentUser)) {
-        const existingRecipient = findKeyEntry(recipient);
-        const baseTime =
-          existingRecipient && existingRecipient.entry && existingRecipient.entry.expiresAt && existingRecipient.entry.expiresAt > Date.now()
-            ? existingRecipient.entry.expiresAt
-            : Date.now();
-        const newExpiresAt = baseTime + transferMs;
-        const code = existingRecipient && existingRecipient.entry && existingRecipient.entry.code
-          ? existingRecipient.entry.code
-          : generateKeyCode();
-        const totalDays = Math.max(
-          days,
-          Math.ceil((newExpiresAt - Date.now()) / 86400000)
-        );
-
-        setUserKeyEntry(recipient, {
-          code,
-          durationDays: totalDays,
-          expiresAt: newExpiresAt,
-          grantedBy: currentUser,
-          grantedAt: formatNow()
-        });
-
-        saveState();
-        renderTransferPageInfo();
-        renderAdminKeys();
-        renderAdminAccounts();
-        transferStatusMsg.style.color = "var(--ok)";
-        transferStatusMsg.textContent = `${recipient} kullanıcısına ${days} günlük key (${code}) aktarıldı.`;
-        transferRecipientInput.value = "";
-        transferDaysInput.value = "1";
-        return;
-      }
-
-      const senderFound = findKeyEntry(currentUser);
-      const senderKeyStatus = getUserKeyStatus(currentUser);
-      if (!senderFound || !senderFound.entry || !senderKeyStatus.hasValidKey) {
-        renderTransferPageInfo();
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = "Aktarılabilir aktif key süreniz bulunmuyor.";
-        return;
-      }
-
-      const senderRemainingMs = Math.max(0, senderFound.entry.expiresAt - Date.now());
-      const senderRemainingDays = Math.floor(senderRemainingMs / 86400000);
-      if (days > senderRemainingDays) {
-        transferStatusMsg.style.color = "var(--danger)";
-        transferStatusMsg.textContent = `En fazla ${senderRemainingDays} gün aktarabilirsiniz.`;
-        return;
-      }
-
-      const newSenderExpiresAt = senderFound.entry.expiresAt - transferMs;
-      const existingRecipient = findKeyEntry(recipient);
-      const recipientBase =
-        existingRecipient && existingRecipient.entry && existingRecipient.entry.expiresAt && existingRecipient.entry.expiresAt > Date.now()
-          ? existingRecipient.entry.expiresAt
-          : Date.now();
-      const recipientNewExpiresAt = recipientBase + transferMs;
-      const recipientCode = existingRecipient && existingRecipient.entry && existingRecipient.entry.code
-        ? existingRecipient.entry.code
-        : generateKeyCode();
-      const recipientTotalDays = Math.max(
-        days,
-        Math.ceil((recipientNewExpiresAt - Date.now()) / 86400000)
-      );
-
-      setUserKeyEntry(currentUser, {
-        ...senderFound.entry,
-        expiresAt: newSenderExpiresAt
-      });
-
-      setUserKeyEntry(recipient, {
-        code: recipientCode,
-        durationDays: recipientTotalDays,
-        expiresAt: recipientNewExpiresAt,
-        grantedBy: currentUser,
-        grantedAt: formatNow()
-      });
-
-      saveState();
-      renderUserKeyInfo();
-      renderTransferPageInfo();
-      renderAdminKeys();
-      renderAdminAccounts();
-
-      transferStatusMsg.style.color = "var(--ok)";
-      transferStatusMsg.textContent = `${recipient} kullanıcısına ${days} günlük key süresi (${recipientCode}) aktarıldı.`;
-      transferRecipientInput.value = "";
-      transferDaysInput.value = "1";
-    });
-
-    clearLogsBtn.addEventListener("click", () => {
-      if (!currentUser || !isPrivilegedUser(currentUser)) return;
-      state.searchLogs = [];
+    document.getElementById("clearLogsBtn").addEventListener("click", () => {
+      if (!isAdminUser(currentUser)) return;
+      state.logs = [];
       saveState();
       renderSearchLogs();
     });
 
-    setInterval(() => {
-      if (currentUser && !appWrapper.classList.contains("hidden")) {
-        if (!mainPage.classList.contains("hidden")) {
-          renderUserKeyInfo();
-          renderAdminKeys();
-          renderAdminAccounts();
-        } else if (!keyTransferPage.classList.contains("hidden")) {
-          renderTransferPageInfo();
-        }
-      }
-    }, 30000);
-
-    const savedSession = sessionStorage.getItem(SESSION_KEY);
-    if (savedSession && savedSession.toLowerCase() !== "admin" && !isClosedUser(savedSession)) {
-      const validSaved = state.users.find(
-        (u) => u.username.toLowerCase() === savedSession.toLowerCase()
-      );
-      if (validSaved) {
-        currentUser = validSaved.username;
-        applyHudTheme();
-        activeUserSubtitle.textContent = `Kullanıcı: ${currentUser} • Nivora Dünyası En Yakın Claim Bulucu`;
-        showAppView("main");
-      } else {
-        sessionStorage.removeItem(SESSION_KEY);
-        showAuthPage("login");
-      }
+    if (currentUser) {
+      enterDashboard(currentUser);
     } else {
-      sessionStorage.removeItem(SESSION_KEY);
-      showAuthPage("login");
+      showSection("loginPage");
     }
   </script>
 </body>
